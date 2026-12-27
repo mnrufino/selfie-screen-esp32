@@ -9,7 +9,7 @@
    ```
 
 4. Em **Arquivo > Abrir Pasta**, escolha a pasta que contém `platformio.ini`.
-5. Espere o PlatformIO preparar o projeto. Na primeira vez ele baixa o compilador, o que pode demorar.
+5. Espere o PlatformIO preparar o projeto. Na primeira vez ele baixa o compilador; com a primeira compilação, isso pode passar de 30 minutos.
 6. Ligue a placa com um cabo USB de dados.
 7. Na barra inferior, clique em **✓** para compilar e em **→** para gravar.
 8. Clique no ícone de tomada para abrir o monitor serial. Ao iniciar, a placa escreve `Imagem ate ... KB, memoria livre ... KB`.
