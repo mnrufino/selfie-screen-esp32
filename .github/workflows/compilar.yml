@@ -38,7 +38,7 @@ jobs:
       - name: Montar o ZIP
         run: |
           mkdir selfie-screen
-          cp -r SelfieScreen platformio.ini guias exemplos selfie-screen/
+          cp -r LICENSE SelfieScreen platformio.ini guias exemplos selfie-screen/
           cp docs/firmware/*.bin docs/firmware/gravar.py docs/firmware/LEIA-ME.txt selfie-screen/
           zip -r selfie-screen.zip selfie-screen
       - name: Criar a release

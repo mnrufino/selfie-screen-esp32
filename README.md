@@ -55,6 +55,6 @@ Os botões, o zoom e os ajustes estão no [LEIA-ME](docs/firmware/LEIA-ME.txt).
 | `guias/` | Placas, VS Code e integrações |
 | `exemplos/` | Servidor de imagem para integrar outros programas |
 
-## Bibliotecas
+## Licença
 
-[LovyanGFX](https://github.com/lovyan03/LovyanGFX), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) e [JPEGDEC](https://github.com/bitbank2/JPEGDEC), cada uma com a própria licença.
+[MIT](LICENSE). As bibliotecas [LovyanGFX](https://github.com/lovyan03/LovyanGFX), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) e [JPEGDEC](https://github.com/bitbank2/JPEGDEC) têm licenças próprias.
