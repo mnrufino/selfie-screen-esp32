@@ -1,0 +1,65 @@
+SELFIE SCREEN - tela de selfie para Android
+Placa: ESP32-035 / ESP32-3248S035R (ESP32 comum, tela 3,5", touch resistivo)
+
+Gravado e iniciado em uma ESP32-3248S035R real. Outras placas: veja o guia em
+https://github.com/mnrufino/selfie-screen-esp32
+
+1. GRAVAR A PLACA (escolha um jeito)
+
+   A) Pelo navegador, sem instalar a Arduino IDE
+      - No computador, com Chrome ou Edge, abra:
+        https://espressif.github.io/esptool-js/
+      - Baudrate 460800 > Connect > escolha a porta CH340
+        (se nao aparecer, instale o driver CH340)
+      - Flash Address: 0x0
+      - Arquivo: SelfieScreen-gravar-em-0x0.bin
+      - Program. No fim, aperte RST na placa.
+      Isso apaga o programa que veio na placa.
+
+   B) Pela Arduino IDE
+      - Instale o pacote "esp32 by Espressif Systems" (testado: 3.3.13)
+      - Bibliotecas: LovyanGFX 1.3.2, NimBLE-Arduino 2.6.1, JPEGDEC 1.8.5
+      - Abra SelfieScreen/SelfieScreen.ino
+      - Placa: ESP32 Dev Module
+      - Partition Scheme: Huge APP (3MB No OTA/1MB SPIFFS)
+      - Upload
+
+2. PRIMEIRA VEZ
+   - Toque nas setas dos cantos para calibrar.
+   - No celular, entre no Wi-Fi "SelfieScreen" e abra 192.168.4.1
+   - Informe o nome e a senha do HOTSPOT do seu celular e salve.
+     (hotspot desligado nao aparece na lista: digite o nome)
+   - Ligue o hotspot do celular, na faixa de 2,4 GHz.
+   - No Bluetooth do celular, pareie com "Selfie Screen".
+
+3. APP SCREENSTREAM (gratuito, na Play Store, versao 4.5.5 ou mais nova)
+   - Modo: Compartilhamento direto pelo navegador (MJPEG)
+   - Tamanho da imagem > Escala: 30%   (em telas de 1440 px, use 22%)
+   - Qualidade JPEG: 60
+   - PIN: desativado   Porta: 8080
+   - Toque em Iniciar transmissao e escolha a tela inteira.
+   Sem PIN, quem estiver no seu hotspot pode ver a tela. Pare a transmissao
+   depois das fotos.
+
+4. USAR
+   - Abra a camera do celular em pe.
+   - Botao do meio: foto. Lados: foto em 3 s ou 10 s (tocar de novo cancela).
+   - Botao de foto cinza = Bluetooth desconectado.
+   - Zoom e centralizacao: toque na imagem. Aparecem a miniatura e a barra.
+       Barra da direita: deslize o dedo, ou toque em + e -  (1x a 4x).
+       Arrastar a imagem: muda o enquadramento.
+       Miniatura: mostra a tela inteira do celular. A moldura e o que
+       aparece na placa: verde = centralizado, amarelo = fora do centro.
+       Tocar na miniatura leva para aquele ponto. "Centro" centraliza.
+     Os controles somem em 7 s e o ajuste fica salvo.
+     O zoom muda so a imagem na placa, nao a foto.
+   - Se a foto nao sair, nas configuracoes da camera ponha a tecla de volume
+     como "tirar foto".
+
+5. AJUSTES
+   - Trocar de rede: toque em "Trocar Wi-Fi" na tela de erro, entre no Wi-Fi
+     "SelfieScreen" e abra 192.168.4.1. A calibracao do touch e mantida.
+   - Apagar tudo e recalibrar: com a placa ligada, segure BOOT por 3 s.
+   - Cores em negativo ou vermelho/azul trocados: mude "invert" ou
+     "rgb_order" em Placa.h.
+   - Em 115200, o monitor serial mostra quadros por segundo e memoria livre.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar o Selfie Screen</title>
+<meta name="description" content="Grave o Selfie Screen na placa ESP32-3248S035R pelo navegador.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:light dark;--fundo:#f3f5f7;--texto:#15191e;--suave:#4d5761;--caixa:#fff;--linha:#cdd4db;--acao:#ff9f1a}
+@media(prefers-color-scheme:dark){:root{--fundo:#111418;--texto:#f0f3f6;--suave:#aab4bf;--caixa:#1b2026;--linha:#39424c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1.0625rem/1.6 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:clamp(2rem,7vw,5rem) 1.25rem}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 1rem;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.25;margin:3rem 0 .75rem}
+p{margin:0 0 1rem}
+.abre{font-size:1.2rem;color:var(--suave);max-width:36rem}
+.instalar{background:var(--caixa);border:1px solid var(--linha);border-radius:12px;padding:1.5rem;margin-top:2rem}
+.instalar p:last-child{margin:0}
+button,.baixar{display:inline-block;font:700 1.125rem/1.2 system-ui,sans-serif;padding:1rem 1.5rem;border-radius:8px;border:2px solid var(--acao);background:var(--acao);color:#15191e;text-decoration:none;cursor:pointer}
+.baixar{background:none;color:inherit;font-size:1rem;padding:.8rem 1.1rem;margin:0 .5rem .5rem 0}
+button:hover,.baixar:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
+a{color:inherit}
+li{margin-bottom:.5rem}
+ol,ul{padding-left:1.4rem}
+.nota{color:var(--suave)}
+</style>
+</head>
+<body>
+<main>
+<h1>Instale o Selfie Screen na sua placa</h1>
+<p class="abre">Veja a tela do celular em um display de 3,5" e tire selfies com a câmera traseira.</p>
+
+<section class="instalar" aria-label="Instalação">
+<p><strong>Só para a ESP32-3248S035R</strong>, também vendida como ESP32-035, com touch resistivo. O modelo com final C não funciona. <a href="https://github.com/mnrufino/selfie-screen-esp32/blob/main/guias/placas.md">Conferir outras placas</a>.</p>
+<p>Instalar apaga o programa, o Wi-Fi e a calibração que estão na placa.</p>
+<esp-web-install-button manifest="firmware/manifest.json">
+<button slot="activate">Instalar na placa</button>
+<p slot="unsupported"><strong>Este navegador não consegue gravar a placa.</strong> Abra esta página no Chrome ou no Edge, em um computador.</p>
+<p slot="not-allowed"><strong>Abra esta página por HTTPS</strong> para poder gravar a placa.</p>
+</esp-web-install-button>
+</section>
+
+<h2>Passo a passo</h2>
+<ol>
+<li>Ligue a placa ao computador com um cabo USB de dados.</li>
+<li>Clique em <strong>Instalar na placa</strong> e escolha a porta <strong>USB-SERIAL CH340</strong>.</li>
+<li>Escolha <strong>Install Selfie Screen</strong> e confirme.</li>
+<li>Espere terminar sem tirar o cabo. Depois aperte <strong>RST</strong> na placa.</li>
+<li>Toque nas setas dos cantos da tela para calibrar.</li>
+<li>No celular, entre no Wi-Fi <strong>SelfieScreen</strong> e abra <strong>192.168.4.1</strong>.</li>
+</ol>
+
+<h2>Se a placa não aparecer</h2>
+<ul>
+<li>Troque o cabo. Alguns só carregam.</li>
+<li>No Windows, instale o <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">driver CH340</a>.</li>
+<li>Se a conexão falhar, segure <strong>BOOT</strong> quando a gravação começar.</li>
+</ul>
+
+<h2>Baixar e compartilhar</h2>
+<p><a class="baixar" href="https://github.com/mnrufino/selfie-screen-esp32/releases/latest/download/selfie-screen.zip">Baixar tudo (ZIP)</a>
+<a class="baixar" href="firmware/SelfieScreen-gravar-em-0x0.bin" download>Baixar o firmware (BIN)</a></p>
+<p class="nota">O ZIP traz o código, os guias, o firmware e o <code>gravar.py</code>, que guarda uma cópia do programa original antes de gravar.</p>
+
+<h2>Mudar o código ou integrar</h2>
+<p>Siga o <a href="https://github.com/mnrufino/selfie-screen-esp32/blob/main/guias/vscode.md">guia do VS Code</a>, veja as <a href="https://github.com/mnrufino/selfie-screen-esp32/blob/main/guias/integracoes.md">integrações</a> ou abra o <a href="https://github.com/mnrufino/selfie-screen-esp32">repositório no GitHub</a>.</p>
+</main>
+</body>
+</html>

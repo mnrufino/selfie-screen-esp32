@@ -1,0 +1,47 @@
+name: Compilar
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio==6.2.0
+      - run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-nao-testado-em-placa
+          path: .pio/build/*/firmware*.bin
+
+  # Publica o binario de docs/firmware, que ja foi testado em uma placa.
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir a versao do manifest
+        run: test "v$(jq -r .version docs/firmware/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Montar o ZIP
+        run: |
+          mkdir selfie-screen
+          cp -r SelfieScreen platformio.ini guias exemplos selfie-screen/
+          cp docs/firmware/*.bin docs/firmware/gravar.py docs/firmware/LEIA-ME.txt selfie-screen/
+          zip -r selfie-screen.zip selfie-screen
+      - name: Criar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" selfie-screen.zip docs/firmware/SelfieScreen-gravar-em-0x0.bin --verify-tag --title "Selfie Screen $GITHUB_REF_NAME" --generate-notes

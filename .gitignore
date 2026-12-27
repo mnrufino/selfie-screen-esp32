@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+.ferramentas/
+__pycache__/
+# copia do programa de fabrica e registros locais: nao publicar
+backup-original.*
+gravacao.log
+quadro.jpg
